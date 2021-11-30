@@ -1,0 +1,25 @@
+{
+    "db_enabled": "true",
+    "jms_enabled": "true",
+    "jboss_eap_version": "7.3",
+    "databaseParams": {
+        "sourceJndi": "java:/jdbc/TradeDataSource",
+        "sourceHostName": "traderdb",
+        "sourcePort": "5432",
+        "dbSecretName": "example",
+        "username": "dbinsta1",
+        "databaseName": "traderdb"
+    },
+    "jmsParams": {
+        "queueName": "TradeBrokerQueue",
+        "topicName": "TradeStreamerTopic",
+        "queueConnectionFactoryName": "InVmQueueConnectionFactory",
+        "topicConnectionFactoryName": "InVmTopicConnectionFactory",
+        "trustStoreFileLocation": "/opt/eap/modules/client.ts",
+        "trustStorepass": "password",
+        "jmsResourceAdapterArchieve": "activemq-rar.rar",
+        "jmsUserName": "admin",
+        "jmsPassword": "admin",
+        "jmsServerUrl": "ssl://ex-aao-ssl-route-swarnapravamohanty.nimo-bootcamp-1630689172-f72ef11f3ab089a8c677044eb28292cd-0000.eu-de.containers.appdomain.cloud:443?verifyHostName=false"
+    }
+}
