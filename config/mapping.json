@@ -7,7 +7,7 @@
         "sourceHostName": "traderdb",
         "sourcePort": "5432",
         "dbSecretName": "traderdb1",
-        "username": "dbinsta1",
+        "username": "dbinst1",
         "databaseName": "traderdb"
     },
     "jmsParams": {
