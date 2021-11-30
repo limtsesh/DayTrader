@@ -6,7 +6,7 @@
         "sourceJndi": "java:/jdbc/TradeDataSource",
         "sourceHostName": "traderdb",
         "sourcePort": "5432",
-        "dbSecretName": "trader1",
+        "dbSecretName": "traderdb1",
         "username": "dbinsta1",
         "databaseName": "traderdb"
     },
