@@ -1,0 +1,12 @@
+version: "3"
+
+services:
+
+  database:
+    image: postgres:10.5
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: db2inst1
+      POSTGRES_PASSWORD: db2inst1
+      POSTGRES_DB: traderdb
