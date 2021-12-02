@@ -1,7 +1,6 @@
 {
     "db_enabled": "YES",
     "jms_enabled": "YES",
-    "jboss_eap_version": "7.3",
     "databaseParams": {
         "sourceJndi": "java:/jdbc/TradeDataSource",
         "sourceHostName": "traderdb",
