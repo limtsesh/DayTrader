@@ -7,7 +7,14 @@
         "sourcePort": "5432",
         "dbSecretName": "traderdb1",
         "username": "db2inst1",
-        "databaseName": "traderdb"
+        "databaseName": "traderdb",
+        "moduleName": "org.postgresql",
+        "resourcePath": "modules/org/postgresql/main/postgresql-9.4-1206-jdbc41.jar",
+        "moduleDependencies": "javax.api,javax.transaction.api",
+        "jdbcDriverName": "postgresql",
+        "driverXaDataSourceClass": "org.postgresql.xa.PGXADataSource",
+        "datasourceName": "trader",
+        "driverClassName": "org.postgresql.Driver"
     },
     "jmsParams": {
         "queueName": "TradeBrokerQueue",
@@ -19,6 +26,13 @@
         "jmsResourceAdapterArchieve": "activemq-rar.rar",
         "jmsUserName": "admin",
         "jmsPassword": "admin",
-        "jmsServerUrl": "ssl://ex-aao-ssl-route-swarnapravamohanty.nimo-bootcamp-1630689172-f72ef11f3ab089a8c677044eb28292cd-0000.eu-de.containers.appdomain.cloud:443?verifyHostName=false"
+        "jmsServerUrl": "ssl://ex-aao-ssl-route-swarnapravamohanty.nimo-bootcamp-1630689172-f72ef11f3ab089a8c677044eb28292cd-0000.eu-de.containers.appdomain.cloud:443?verifyHostName=false",
+        "queueConnectionFactoryClassName": "org.apache.activemq.ra.ActiveMQManagedConnectionFactory",
+        "queueConnectionFactoryJndiName": "java:/jms/QueueConnectionFactory",
+        "topicConnectionFactoryJndiName": "java:/jms/TopicConnectionFactory",
+        "queueConnectionClassName": "org.apache.activemq.command.ActiveMQQueue",
+        "topicConnectionClassName": "org.apache.activemq.command.ActiveMQTopic",
+        "queueJndiName": "java:/jms/TradeBrokerQueue",
+        "topicJndiName": "java:/jms/TradeStreamerTopic"
     }
 }
