@@ -10,7 +10,7 @@
         "username": "db2inst1",
         "databaseName": "traderdb",
         "moduleName": "org.postgresql",
-        "resourcePath": "modules/org/postgresql/main/postgresql-9.4-1206-jdbc41.jar",
+        "resourcePath": "lib/postgresql-9.4-1206-jdbc41.jar",
         "moduleDependencies": "javax.api,javax.transaction.api",
         "jdbcDriverName": "postgresql",
         "driverXaDataSourceClass": "org.postgresql.xa.PGXADataSource",
