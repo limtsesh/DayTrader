@@ -2,7 +2,8 @@
     "db_enabled": "YES",
     "jms_enabled": "YES",
     "java_opts": "\"-server -Xms1024m -Xmx2048m -XX:MetaspaceSize=96m -XX:MaxMetaspaceSize=256m -Djava.net.preferIPv4Stack=true -Djboss.modules.system.pkgs=org.jboss.logmanager,jdk.nashorn.api,com.sun.crypto.provider -Djava.awt.headless=true\"",
-    "databaseParams": {
+    "tls_enabled": "YES",
+	"databaseParams": {
         "sourceJndi": "java:/jdbc/TradeDataSource",
         "sourceHostName": "traderdb",
         "sourcePort": "5432",
@@ -35,5 +36,10 @@
         "topicConnectionClassName": "org.apache.activemq.command.ActiveMQTopic",
         "queueJndiName": "java:/jms/TradeBrokerQueue",
         "topicJndiName": "java:/jms/TradeStreamerTopic"
-    }
+    },
+	"tlsParams":{
+	    "keystoreFileName": "identity.jks",
+		"keystorePassword": "password1",
+		"alias": "appserver"
+	}
 }
