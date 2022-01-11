@@ -24,7 +24,7 @@
         "queueConnectionFactoryName": "InVmQueueConnectionFactory",
         "topicConnectionFactoryName": "InVmTopicConnectionFactory",
         "trustStoreFileLocation": "/opt/eap/modules/client.ts",
-        "trustStoreSecretName": "tradertruststore1",
+        "trustStoreSecretName": "tradertrutstore1",
         "jmsResourceAdapterArchieve": "activemq-rar.rar",
         "jmsUserName": "admin",
         "jmsSecretName": "traderjms1",
