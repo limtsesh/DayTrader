@@ -28,7 +28,7 @@
         "jmsResourceAdapterArchieve": "activemq-rar.rar",
         "jmsUserName": "admin",
         "jmsSecretName": "traderjms1",
-        "jmsServerUrl": "ssl://ex-aao-ssl-route-swarnapravamohanty.nimo-bootcamp-1630689172-f72ef11f3ab089a8c677044eb28292cd-0000.eu-de.containers.appdomain.cloud:443?verifyHostName=false",
+        "jmsServerUrl": "ssl://ex-aao-ssl-route-swarnapravamohanty.hmc-nimo-1614879618-f72ef11f3ab089a8c677044eb28292cd-0000.sjc03.containers.appdomain.cloud:443?verifyHostName=false",
         "queueConnectionFactoryClassName": "org.apache.activemq.ra.ActiveMQManagedConnectionFactory",
         "queueConnectionFactoryJndiName": "java:/jms/QueueConnectionFactory",
         "topicConnectionFactoryJndiName": "java:/jms/TopicConnectionFactory",
