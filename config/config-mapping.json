@@ -1,7 +1,7 @@
 {
     "DB_ENABLED": "YES",
     "JMS_ENABLED": "YES",
-    "JAVA_OPTS": "-server -Xms1024m -Xmx2048m -XX:MetaspaceSize=96m -XX:MaxMetaspaceSize=256m -Djava.net.preferIPv4Stack=true -Djboss.modules.system.pkgs=org.jboss.logmanager,jdk.nashorn.api,com.sun.crypto.provider -Djava.awt.headless=true",
+    "JAVA_OPTS": "",
     "TLS_ENABLED": "NO",
 	"DB_PARAMS": {
         "SOURCE_JNDI": "java:/jdbc/TradeDataSource",
