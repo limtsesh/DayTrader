@@ -3,7 +3,7 @@
     "JMS_ENABLED": "YES",
     "JAVA_OPTS": "",
     "TLS_ENABLED": "NO",
-	"DB_PARAMS": {
+    "DB_PARAMS": {
         "SOURCE_JNDI": "java:/jdbc/TradeDataSource",
         "SOURCE_HOSTNAME": "traderdb",
         "SOURCE_PORT": "5432",
@@ -14,7 +14,7 @@
         "RESOURCE_PATH": "lib/postgresql-9.4-1206-jdbc41.jar",
         "DEPENDENCIES": "javax.api,javax.transaction.api",
         "JDBC_DRIVERNAME": "postgresql",
-        "driverXaDataSourceClass": "org.postgresql.xa.PGXADataSource",
+        "DRIVER_XA_DATASOURCE_CLASS": "org.postgresql.xa.PGXADataSource",
         "DATASOURCE_NAME": "trader",
         "JDBC_DRIVERNAME": "org.postgresql.Driver"
     },
@@ -37,9 +37,9 @@
         "QUEUE_JNDINAME": "java:/jms/TradeBrokerQueue",
         "TOPIC_JDNINAME": "java:/jms/TradeStreamerTopic"
     },
-	"TLS_PARAMS":{
-	    "KEYSTORE_FILENAME": "identity.jks",
-		"KEYSTORE_PASSWORD": "password1",
-		"KEYSTORE_ALIAS": "appserver"
-	}
+    "TLS_PARAMS":{
+	"KEYSTORE_FILENAME": "identity.jks",
+	"KEYSTORE_PASSWORD": "password1",
+	"KEYSTORE_ALIAS": "appserver"
+    }
 }
