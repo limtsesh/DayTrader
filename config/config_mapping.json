@@ -1,0 +1,45 @@
+{
+    "DB_ENABLED": "YES",
+    "JMS_ENABLED": "YES",
+    "JAVA_OPTS": "\"-server -Xms1024m -Xmx2048m -XX:MetaspaceSize=96m -XX:MaxMetaspaceSize=256m -Djava.net.preferIPv4Stack=true -Djboss.modules.system.pkgs=org.jboss.logmanager,jdk.nashorn.api,com.sun.crypto.provider -Djava.awt.headless=true\"",
+    "TLS_ENABLED": "NO",
+	"DB_PARAMS": {
+        "SOURCE_JNDI": "java:/jdbc/TradeDataSource",
+        "SOURCE_HOSTNAME": "traderdb",
+        "SOURCE_PORT": "5432",
+        "DB_SECRETNAME": "traderdb1",
+        "SOURCE_DEFAULTUSER": "db2inst1",
+        "SOURCE_DATABASENAME": "traderdb",
+        "MODULE_NAME": "org.postgresql",
+        "RESOURCE_PATH": "lib/postgresql-9.4-1206-jdbc41.jar",
+        "DEPENDENCIES": "javax.api,javax.transaction.api",
+        "JDBC_DRIVERNAME": "postgresql",
+        "driverXaDataSourceClass": "org.postgresql.xa.PGXADataSource",
+        "DATASOURCE_NAME": "trader",
+        "JDBC_DRIVERNAME": "org.postgresql.Driver"
+    },
+    "JMS_PARAMS": {
+        "QUEUE_NAME": "TradeBrokerQueue",
+        "TOPIC_NAME": "TradeStreamerTopic",
+        "QUEUE_CONNECTION_FACTORY_NAME": "InVmQueueConnectionFactory",
+        "TOPIC_CONNECTION_FACTORY_NAME": "InVmTopicConnectionFactory",
+        "TRUST_STORE_FILE": "/opt/eap/modules/client.ts",
+        "TRUST_STORE_SECRETNAME": "tradertrutstore1",
+        "JMS_RESOURCE_ADAPTER_ARCHIVE": "activemq-rar.rar",
+        "JMS_USERNAME": "admin",
+        "JMS_SECRETNAME": "traderjms1",
+        "JMS_SERVER_URL": "ssl://ex-aao-ssl-route-swarnapravamohanty.hmc-nimo-1614879618-f72ef11f3ab089a8c677044eb28292cd-0000.sjc03.containers.appdomain.cloud:443?verifyHostName=false",
+        "QUEUE_CONNECTION_FACTORY_CLASSNAME": "org.apache.activemq.ra.ActiveMQManagedConnectionFactory",
+        "QUEUE_CONNECTION_FACTORY_JNDINAME": "java:/jms/QueueConnectionFactory",
+        "TOPIC_CONNECTION_FACTORY_JNDINAME": "java:/jms/TopicConnectionFactory",
+        "QUEUE_CONNECTION_CLASSNAME": "org.apache.activemq.command.ActiveMQQueue",
+        "TOPIC_CONNECTION_CLASSNAME": "org.apache.activemq.command.ActiveMQTopic",
+        "QUEUE_JNDINAME": "java:/jms/TradeBrokerQueue",
+        "TOPIC_JDNINAME": "java:/jms/TradeStreamerTopic"
+    },
+	"TLS_PARAMS":{
+	    "KEYSTORE_FILENAME": "identity.jks",
+		"KEYSTORE_PASSWORD": "password1",
+		"KEYSTORE_ALIAS": "appserver"
+	}
+}
