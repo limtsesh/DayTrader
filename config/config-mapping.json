@@ -16,7 +16,7 @@
         "JDBC_DRIVERNAME": "postgresql",
         "DRIVER_XA_DATASOURCE_CLASS": "org.postgresql.xa.PGXADataSource",
         "DATASOURCE_NAME": "trader",
-        "JDBC_DRIVERNAME": "org.postgresql.Driver"
+        "DRIVER_CLASS": "org.postgresql.Driver"
     },
     "JMS_PARAMS": {
         "QUEUE_NAME": "TradeBrokerQueue",
