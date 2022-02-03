@@ -38,8 +38,8 @@
         "TOPIC_JDNINAME": "java:/jms/TradeStreamerTopic"
     },
     "TLS_PARAMS":{
-	"KEYSTORE_FILENAME": "identity.jks",
-	"KEYSTORE_PASSWORD": "password1",
+	"KEYSTORE_FILE": "identity.jks",
+	"KEYSTORE_PASS": "password1",
 	"KEYSTORE_ALIAS": "appserver"
     }
 }
