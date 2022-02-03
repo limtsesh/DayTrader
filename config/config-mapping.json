@@ -11,7 +11,7 @@
         "SOURCE_DEFAULTUSER": "db2inst1",
         "SOURCE_DATABASENAME": "traderdb",
         "MODULE_NAME": "org.postgresql",
-        "RESOURCE_PATH": "../standalone/deployments/postgresql-9.4-1206-jdbc41.jar",
+        "RESOURCE_PATH": "lib/postgresql-9.4-1206-jdbc41.jar",
         "DEPENDENCIES": "javax.api,javax.transaction.api",
         "JDBC_DRIVERNAME": "postgresql",
         "DRIVER_XA_DATASOURCE_CLASS": "org.postgresql.xa.PGXADataSource",
