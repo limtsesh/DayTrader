@@ -2,7 +2,7 @@
     "DB_ENABLED": "YES",
     "JMS_ENABLED": "YES",
     "JAVA_OPTS": "",
-    "TLS_ENABLED": "NO",
+    "TLS_ENABLED": "YES",
     "DB_PARAMS": {
         "SOURCE_JNDI": "java:/jdbc/TradeDataSource",
         "SOURCE_HOSTNAME": "traderdb",
