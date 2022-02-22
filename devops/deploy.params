@@ -1,5 +1,0 @@
-NAMESPACE=sadanand-tekton
-REPLICAS=1
-IMAGE_REG=image-registry.openshift-image-registry.svc:5000
-IMAGE_REGNAMESPACE=sadanand-tekton
-APPLICATION_NAME=daytrader
