@@ -224,7 +224,7 @@ spec:
           pwd
           ls
           ./bin/openshift-launch.sh &
-          sleep 30
+          sleep 60
           echo "launched jboss eap server"
           pwd
           ls        
