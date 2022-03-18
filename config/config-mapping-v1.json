@@ -8,8 +8,7 @@
         "SOURCE_HOSTNAME": "traderdb",
         "SOURCE_PORT": "5432",
         "DB_SECRETNAME": "traderdb1",
-        "SOURCE_DEFAULTUSER": "db2inst1",
-  
+        "SOURCE_DEFAULTUSER": "db2inst1",  
         "SOURCE_DATABASENAME": "traderdb",
         "MODULE_NAME": "org.postgresql",
         "RESOURCE_PATH": "lib/postgresql-9.4-1206-jdbc41.jar",
@@ -25,12 +24,10 @@
         "QUEUE_CONNECTION_FACTORY_NAME": "InVmQueueConnectionFactory",
         "TOPIC_CONNECTION_FACTORY_NAME": "InVmTopicConnectionFactory",
         "TRUST_STORE_FILE": "/opt/eap/modules/client.ts",
-        "TRUST_STORE_SECRETNAME": "tradertrutstore1",
-	
+        "TRUST_STORE_SECRETNAME": "tradertrutstore1",	
         "JMS_RESOURCE_ADAPTER_ARCHIVE": "activemq-rar.rar",
-
-        "JMS_SECRETNAME": "traderjms1",
-	"JMS_PASS": "admin",    
+        "JMS_USERNAME": "admin", 
+        "JMS_SECRETNAME": "traderjms1",	    
         "JMS_SERVER_URL": "ssl://ex-aao-ssl-route-swarnapravamohanty.hmc-nimo-1614879618-f72ef11f3ab089a8c677044eb28292cd-0000.sjc03.containers.appdomain.cloud:443?verifyHostName=false",
         "QUEUE_CONNECTION_FACTORY_CLASSNAME": "org.apache.activemq.ra.ActiveMQManagedConnectionFactory",
         "QUEUE_CONNECTION_FACTORY_JNDINAME": "java:/jms/QueueConnectionFactory",
