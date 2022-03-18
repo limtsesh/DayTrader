@@ -8,7 +8,7 @@
         "SOURCE_HOSTNAME": "traderdb",
         "SOURCE_PORT": "5432",
         "DB_SECRETNAME": "traderdb1",
-	"DB_PASS":"{{DB_PASS}}"    
+	"DB_PASS":"{{DB_PASS}}",    
         "SOURCE_DEFAULTUSER": "db2inst1",  
         "SOURCE_DATABASENAME": "traderdb",
         "MODULE_NAME": "org.postgresql",
@@ -26,10 +26,10 @@
         "TOPIC_CONNECTION_FACTORY_NAME": "InVmTopicConnectionFactory",
         "TRUST_STORE_FILE": "/opt/eap/modules/client.ts",
         "TRUST_STORE_SECRETNAME": "tradertrutstore1",	
-	"TRUST_STORE_PASS":"{{TRUST_STORE_PASS}}"    
+	"TRUST_STORE_PASS":"{{TRUST_STORE_PASS}}",    
         "JMS_RESOURCE_ADAPTER_ARCHIVE": "activemq-rar.rar",
         "JMS_USERNAME": "admin", 
-	"JMS_PASS":"{{JMS_PASS}}"    
+	"JMS_PASS":"{{JMS_PASS}}",    
         "JMS_SECRETNAME": "traderjms1",	    
         "JMS_SERVER_URL": "ssl://ex-aao-ssl-route-swarnapravamohanty.hmc-nimo-1614879618-f72ef11f3ab089a8c677044eb28292cd-0000.sjc03.containers.appdomain.cloud:443?verifyHostName=false",
         "QUEUE_CONNECTION_FACTORY_CLASSNAME": "org.apache.activemq.ra.ActiveMQManagedConnectionFactory",
