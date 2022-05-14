@@ -1,0 +1,10 @@
+kind: Secret
+apiVersion: v1
+metadata:
+ name: gitaccesstoken
+ annotations:
+  tekton.dev/git-0: 'https://github.ibm.com'
+data:
+ password: <base 64 encode of GitHub token>
+ username: <base 64 encode of gitUserId>
+type: kubernetes.io/basic-auth
