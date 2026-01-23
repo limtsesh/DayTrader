@@ -23,4 +23,29 @@
 		<module>daytrader-ee7-web</module>
 		<module>daytrader-ee7</module>
     </modules>
+	<!-- The compiler plugin version 4.0.0-beta-3 is not explicitly 
+     in the pom files. This is likely coming from Maven's super-pom 
+     or being pulled in as a transitive dependency. 
+     The issue is that this beta version of the maven-compiler-plugin 
+     has compatibility issues or isn't properly available in 
+     Maven Central.
+
+    The solution is to explicitly define the maven-compiler-plugin 
+    version in the parent pom with a stable release via a 
+    new pluginManagement section below: --> 
+    <build>
+        <pluginManagement>
+            <plugins>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-compiler-plugin</artifactId>
+                    <version>3.8.1</version>
+                    <configuration>
+                        <source>1.8</source>
+                        <target>1.8</target>
+                    </configuration>
+                </plugin>
+            </plugins>
+        </pluginManagement>
+    </build>
 </project>
