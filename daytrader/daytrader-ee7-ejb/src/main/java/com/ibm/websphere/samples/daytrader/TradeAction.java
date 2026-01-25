@@ -28,6 +28,9 @@ import org.w3c.dom.NodeList;
 import org.w3c.dom.Element;
 
 import javax.naming.InitialContext;
+import javax.ejb.EJB;
+import javax.enterprise.inject.Instance;
+import javax.inject.Inject;
 
 import com.ibm.websphere.samples.daytrader.beans.MarketSummaryDataBean;
 import com.ibm.websphere.samples.daytrader.beans.RunStatsDataBean;
@@ -64,6 +67,12 @@ public class TradeAction implements TradeServices {
     private static TradeServices trade = null;
     private static TradeServices tradeLocal = null;
     private static TradeServices tradeRemote = null;
+    
+    @EJB(lookup = "java:app/daytrader-ee7-ejb/TradeSLSBBean!com.ibm.websphere.samples.daytrader.ejb3.TradeSLSBLocal")
+    private TradeSLSBLocal injectedTradeLocal;
+    
+    @EJB(lookup = "java:app/daytrader-ee7-ejb/TradeSLSBBean!com.ibm.websphere.samples.daytrader.ejb3.TradeSLSBRemote")
+    private TradeSLSBRemote injectedTradeRemote;
     
     static {
                       
@@ -108,24 +117,65 @@ public class TradeAction implements TradeServices {
 
     private void createTrade() {
         if (TradeConfig.runTimeMode == TradeConfig.EJB3) {
-            try {	     
-            	
-            	if (tradeLocal == null && tradeRemote == null ) {
-            		InitialContext context = new InitialContext();
-            		tradeLocal = (TradeSLSBLocal) context.lookup("java:comp/env/ejb/TradeSLSBBean");
-            		tradeRemote = (TradeSLSBRemote) context.lookup("java:comp/env/ejb/TradeSLSBBeanRemote");
-            	}
-            	
-            	// Determine local or remote interface.
-            	if (!TradeConfig.useRemoteEJBInterface()) {
-            		if (!(trade instanceof TradeSLSBLocal)) {
-            			trade = tradeLocal;
-            		}
-            	} else if (!(trade instanceof TradeSLSBRemote)) {
-            		/* TODO: For split tier this will need to be changed
-            			I have not tried this yet with DT7 */
-            		trade = tradeRemote;
-            	}
+            try {
+                // Try to use injected EJBs first
+                if (injectedTradeLocal != null) {
+                    tradeLocal = injectedTradeLocal;
+                }
+                if (injectedTradeRemote != null) {
+                    tradeRemote = injectedTradeRemote;
+                }
+                
+                // Fall back to JNDI if injection didn't work
+                if (tradeLocal == null && tradeRemote == null) {
+                    InitialContext context = new InitialContext();
+                    
+                    // Try multiple JNDI paths for compatibility with different app servers
+                    String[] localLookupPaths = {
+                        "java:comp/env/ejb/TradeSLSBBean",
+                        "java:app/daytrader-ee7-ejb/TradeSLSBBean!com.ibm.websphere.samples.daytrader.ejb3.TradeSLSBLocal",
+                        "java:global/daytrader7/daytrader-ee7-ejb/TradeSLSBBean!com.ibm.websphere.samples.daytrader.ejb3.TradeSLSBLocal"
+                    };
+                    
+                    String[] remoteLookupPaths = {
+                        "java:comp/env/ejb/TradeSLSBBeanRemote",
+                        "java:app/daytrader-ee7-ejb/TradeSLSBBean!com.ibm.websphere.samples.daytrader.ejb3.TradeSLSBRemote",
+                        "java:global/daytrader7/daytrader-ee7-ejb/TradeSLSBBean!com.ibm.websphere.samples.daytrader.ejb3.TradeSLSBRemote"
+                    };
+                    
+                    // Try to lookup local interface
+                    for (String path : localLookupPaths) {
+                        try {
+                            tradeLocal = (TradeSLSBLocal) context.lookup(path);
+                            Log.log("Successfully looked up TradeSLSBLocal at: " + path);
+                            break;
+                        } catch (Exception e) {
+                            Log.log("Failed to lookup TradeSLSBLocal at: " + path + " - " + e.getMessage());
+                        }
+                    }
+                    
+                    // Try to lookup remote interface
+                    for (String path : remoteLookupPaths) {
+                        try {
+                            tradeRemote = (TradeSLSBRemote) context.lookup(path);
+                            Log.log("Successfully looked up TradeSLSBRemote at: " + path);
+                            break;
+                        } catch (Exception e) {
+                            Log.log("Failed to lookup TradeSLSBRemote at: " + path + " - " + e.getMessage());
+                        }
+                    }
+                }
+                
+                // Determine local or remote interface.
+                if (!TradeConfig.useRemoteEJBInterface()) {
+                    if (!(trade instanceof TradeSLSBLocal)) {
+                        trade = tradeLocal;
+                    }
+                } else if (!(trade instanceof TradeSLSBRemote)) {
+                    /* TODO: For split tier this will need to be changed
+                        I have not tried this yet with DT7 */
+                    trade = tradeRemote;
+                }
             } catch (Exception e) {
                 Log.error("TradeAction:TradeAction() Creation of Trade EJB 3 failed\n" + e);
                 e.printStackTrace();
@@ -136,6 +186,22 @@ public class TradeAction implements TradeServices {
             } catch (Exception e) {
                 Log.error("TradeAction:TradeAction() Creation of Trade Direct failed\n" + e);
                 e.printStackTrace();
+            }
+        }
+    }
+
+    /**
+     * Ensure the trade service is initialized. If it's null, attempt to initialize it.
+     * This is a safety net for cases where initialization failed in the constructor.
+     *
+     * @throws Exception if trade cannot be initialized
+     */
+    private synchronized void ensureTrade() throws Exception {
+        if (trade == null) {
+            createTrade();
+            if (trade == null) {
+                throw new Exception("TradeAction: Unable to initialize trade service. " +
+                    "Check that the EJB is deployed and JNDI lookup paths are correct.");
             }
         }
     }
@@ -590,6 +656,10 @@ public class TradeAction implements TradeServices {
         if (Log.doActionTrace()) {
             Log.trace("TradeAction:login", userID, password);
         }
+        
+        // Ensure trade service is initialized
+        ensureTrade();
+        
         AccountDataBean accountData = trade.login(userID, password);
                 
         return accountData;

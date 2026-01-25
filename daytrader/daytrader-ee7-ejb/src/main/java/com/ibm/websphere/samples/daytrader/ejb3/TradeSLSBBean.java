@@ -81,17 +81,18 @@ public class TradeSLSBBean implements TradeSLSBRemote, TradeSLSBLocal {
     @Resource 
     private ManagedThreadFactory managedThreadFactory;
 	
-
-    @Resource(name = "java:/jms/QueueConnectionFactory", authenticationType = javax.annotation.Resource.AuthenticationType.APPLICATION)
+    // JMS resources for async order processing
+    // These are optional and not required for basic login/trading operations
+    @Resource(lookup = "jms/TradeBrokerQCF")
     private QueueConnectionFactory queueConnectionFactory;
 
-    @Resource(name = "java:/jms/TopicConnectionFactory", authenticationType = javax.annotation.Resource.AuthenticationType.APPLICATION)
+    @Resource(lookup = "jms/TradeStreamerTCF")
     private TopicConnectionFactory topicConnectionFactory;
 
-    @Resource(lookup = "java:/jms/TradeStreamerTopic")
+    @Resource(lookup = "jms/TradeStreamerTopic")
     private Topic tradeStreamerTopic;
         
-    @Resource(lookup = "java:/jms/TradeBrokerQueue")
+    @Resource(lookup = "jms/TradeBrokerQueue")
     private Queue tradeBrokerQueue;
     
     

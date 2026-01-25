@@ -26,8 +26,11 @@ import javax.servlet.ServletException;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
+import javax.naming.InitialContext;
 
 import com.ibm.websphere.samples.daytrader.TradeAction;
+import com.ibm.websphere.samples.daytrader.ejb3.TradeSLSBLocal;
+import com.ibm.websphere.samples.daytrader.ejb3.TradeSLSBRemote;
 import com.ibm.websphere.samples.daytrader.TradeServices;
 import com.ibm.websphere.samples.daytrader.entities.AccountDataBean;
 import com.ibm.websphere.samples.daytrader.entities.AccountProfileDataBean;
@@ -51,7 +54,60 @@ public class TradeServletAction {
     private TradeServices tAction = null;
 
     TradeServletAction() {
-        tAction = new TradeAction();
+        // attempt to find the EJB and pass it to TradeAction so the
+        // static `trade` field is initialized even when instantiated via `new`.
+        try {
+            InitialContext ctx = new InitialContext();
+            TradeSLSBLocal foundLocal = null;
+            TradeSLSBRemote foundRemote = null;
+
+            String[] localLookupPaths = {
+                "java:comp/env/ejb/TradeSLSBBean",
+                "java:app/daytrader-ee7-ejb/TradeSLSBBean!com.ibm.websphere.samples.daytrader.ejb3.TradeSLSBLocal",
+                "java:global/daytrader7/daytrader-ee7-ejb/TradeSLSBBean!com.ibm.websphere.samples.daytrader.ejb3.TradeSLSBLocal"
+            };
+            String[] remoteLookupPaths = {
+                "java:comp/env/ejb/TradeSLSBBeanRemote",
+                "java:app/daytrader-ee7-ejb/TradeSLSBBean!com.ibm.websphere.samples.daytrader.ejb3.TradeSLSBRemote",
+                "java:global/daytrader7/daytrader-ee7-ejb/TradeSLSBBean!com.ibm.websphere.samples.daytrader.ejb3.TradeSLSBRemote"
+            };
+
+            for (String p : localLookupPaths) {
+                try {
+                    Object o = ctx.lookup(p);
+                    if (o instanceof TradeSLSBLocal) {
+                        foundLocal = (TradeSLSBLocal) o;
+                        Log.log("TradeServletAction: found TradeSLSBLocal at " + p);
+                        break;
+                    }
+                } catch (Exception e) {
+                    // try next
+                }
+            }
+
+            for (String p : remoteLookupPaths) {
+                try {
+                    Object o = ctx.lookup(p);
+                    if (o instanceof TradeSLSBRemote) {
+                        foundRemote = (TradeSLSBRemote) o;
+                        Log.log("TradeServletAction: found TradeSLSBRemote at " + p);
+                        break;
+                    }
+                } catch (Exception e) {
+                    // try next
+                }
+            }
+
+            if (foundLocal != null) {
+                tAction = new TradeAction(foundLocal);
+            } else if (foundRemote != null) {
+                tAction = new TradeAction(foundRemote);
+            } else {
+                tAction = new TradeAction();
+            }
+        } catch (Exception e) {
+            tAction = new TradeAction();
+        }
     }
 
     /**
